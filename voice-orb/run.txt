@@ -1,0 +1,3 @@
+ar-vishwa.j@IN-C02FD1QDML7H electron % 
+cd "/Users/ar-vishwa.j/devops/voice _viber/voice-orb/electron"
+npm start 

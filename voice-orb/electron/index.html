@@ -1,0 +1,108 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>Voice Orb</title>
+  <style>
+    html, body {
+      margin: 0;
+      width: 100%;
+      height: 100%;
+      background: transparent;
+      overflow: hidden;
+      -webkit-user-select: none;
+      user-select: none;
+    }
+    #orb {
+      width: 100%;
+      height: 100%;
+      border-radius: 999px;
+      background: radial-gradient(circle at 30% 30%, #7cf, #36f 55%, #103 100%);
+      box-shadow: 0 10px 30px rgba(0,0,0,0.35);
+      cursor: grab;
+    }
+    #orb:active { cursor: grabbing; }
+  </style>
+</head>
+<body>
+  <div id="orb" title="Drag me"></div>
+
+  <script>
+    const { ipcRenderer } = require('electron');
+    const orb = document.getElementById('orb');
+
+    // Drag state
+    let dragging = false;
+    let moved = false;
+    let lastX = 0, lastY = 0;
+
+    // Click vs double-click handling
+    let clickTimer = null;
+    const SINGLE_CLICK_DELAY = 10; // ms
+
+    orb.addEventListener('mousedown', (e) => {
+      if (e.button === 2) return; // right click handled by contextmenu
+      dragging = true;
+      moved = false;
+      lastX = e.screenX;
+      lastY = e.screenY;
+    });
+
+    window.addEventListener('mousemove', (e) => {
+      if (!dragging) return;
+
+      const dx = e.screenX - lastX;
+      const dy = e.screenY - lastY;
+
+      if (Math.abs(dx) > 2 || Math.abs(dy) > 2) moved = true;
+
+      lastX = e.screenX;
+      lastY = e.screenY;
+
+      ipcRenderer.send('move-window', { dx, dy });
+    });
+
+    window.addEventListener('mouseup', () => {
+      dragging = false;
+    });
+
+    // SINGLE click => toggle monitoring (start/stop)
+    orb.addEventListener('click', (e) => {
+      // Only left click
+      if (e.button !== 0) return;
+
+      // If user dragged, do not treat as click
+      if (moved) return;
+
+      // Delay single-click so dblclick can cancel it
+      if (clickTimer) clearTimeout(clickTimer);
+      clickTimer = setTimeout(() => {
+        ipcRenderer.send('toggle-speech');
+        clickTimer = null;
+      }, SINGLE_CLICK_DELAY);
+    });
+
+    // DOUBLE click => open selection overlay (capture area)
+    orb.addEventListener('dblclick', (e) => {
+      if (e.button !== 0) return;
+
+      // Cancel pending single-click action
+      if (clickTimer) {
+        clearTimeout(clickTimer);
+        clickTimer = null;
+      }
+
+      // If user dragged, ignore dblclick
+      if (moved) return;
+
+      ipcRenderer.send('start-select-area');
+    });
+
+    // RIGHT click => open selection overlay (optional, keep it)
+    orb.addEventListener('contextmenu', (e) => {
+      e.preventDefault();
+      ipcRenderer.send('start-select-area');
+    });
+  </script>
+</body>
+</html>
