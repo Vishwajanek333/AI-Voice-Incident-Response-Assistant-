@@ -1,61 +1,75 @@
-# AI Voice Incident Response Assistant
+<div align="center">
 
-This repository contains an Electron-based cross-platform voice incident response assistant and a Python email notification helper for Viber events.
+# 🎙️ AI Voice Incident Response Assistant
 
-## Project Structure
+### 🚀 Intelligent Cross-Platform Desktop Assistant for Voice-Based Incident Detection & Automated Response
 
-- `emai.py` - Python script to send automated HTML email notifications using SMTP.
-- `voice-orb/electron/` - Electron application source code.
-  - `main.js` - Electron main process entry point.
-  - `index.html` / `select.html` - Electron front-end pages.
-  - `db.js` - Database or local storage helper.
-  - `package.json` - Electron app dependencies and build configuration.
-- `Dockerfile` - Docker setup for building and running the Electron app in a Linux container.
-- `.gitignore` and `.dockerignore` - Ignore files for git and Docker.
+<p align="center">
 
-## Requirements
+An AI-powered desktop application that enables **voice-controlled system monitoring**, **incident analysis**, **desktop notifications**, and **automated email alerts** for Linux/Unix environments.
 
-- Docker installed for container builds.
-- Node.js 18 compatible environment if running locally.
-- Electron app dependencies are defined in `voice-orb/electron/package.json`.
+Built with **Electron**, **Python**, **FastAPI**, **Docker**, and **Artificial Intelligence**.
 
-## How to build and run with Docker
+</p>
 
-From the repository root:
+---
 
-```bash
-docker build -t voice-orb-app .
-docker run --rm -e DISPLAY=$DISPLAY -v /tmp/.X11-unix:/tmp/.X11-unix voice-orb-app
+<!-- Badges -->
+
+<p align="center">
+
+![Python](https://img.shields.io/badge/Python-3.11-blue?style=for-the-badge&logo=python)
+
+![Electron](https://img.shields.io/badge/Electron-Desktop-blue?style=for-the-badge&logo=electron)
+
+![FastAPI](https://img.shields.io/badge/FastAPI-Backend-009688?style=for-the-badge&logo=fastapi)
+
+![Docker](https://img.shields.io/badge/Docker-Container-2496ED?style=for-the-badge&logo=docker)
+
+![JavaScript](https://img.shields.io/badge/JavaScript-ES6-F7DF1E?style=for-the-badge&logo=javascript)
+
+![HTML5](https://img.shields.io/badge/HTML5-Frontend-E34F26?style=for-the-badge&logo=html5)
+
+![CSS3](https://img.shields.io/badge/CSS3-Styling-1572B6?style=for-the-badge&logo=css3)
+
+![SQLite](https://img.shields.io/badge/SQLite-Database-003B57?style=for-the-badge&logo=sqlite)
+
+![License](https://img.shields.io/badge/License-MIT-success?style=for-the-badge)
+
+</p>
+
+---
+
+<!-- GitHub Statistics -->
+
+<p align="center">
+
+![Stars](https://img.shields.io/github/stars/Vishwajanek333/AI-Voice-Incident-Response-Assistant-?style=social)
+
+![Forks](https://img.shields.io/github/forks/Vishwajanek333/AI-Voice-Incident-Response-Assistant-?style=social)
+
+![Issues](https://img.shields.io/github/issues/Vishwajanek333/AI-Voice-Incident-Response-Assistant-)
+
+![Last Commit](https://img.shields.io/github/last-commit/Vishwajanek333/AI-Voice-Incident-Response-Assistant-)
+
+</p>
+
+---
+
+### 🎥 Project Demonstration
+
+> 📹 **Demo Video:** *(Add your YouTube video link here after recording)*
+
+```
+https://youtu.be/YOUR_VIDEO_LINK
 ```
 
-> Note: Running Electron GUI in Docker requires an X server on Linux. On macOS and Windows, use an X server or other GUI forwarding solution.
+---
 
-## How to run the Python notification script
+### 📸 System Architecture
 
-Run the script directly with Python:
+> *(Architecture diagram will be added in the next step.)*
 
-```bash
-python emai.py
-```
+---
 
-For voice notification command-line mode:
-
-```bash
-python emai.py voice <success|fail> <subject> <send_email|true|false> [body]
-```
-
-Example:
-
-```bash
-python emai.py voice success "Voice Alert" true "New Viber message received"
-```
-
-## GitHub Repository
-
-`https://github.com/Vishwajanek333/AI-Voice-Incident-Response-Assistant-.git`
-
-## Notes
-
-- The Dockerfile installs the required Linux dependencies for Electron.
-- The Electron project is configured via `voice-orb/electron/package.json`.
-- The app uses native modules like `sharp` and `sqlite3`, so the Docker build includes toolchain packages.
+</div>
