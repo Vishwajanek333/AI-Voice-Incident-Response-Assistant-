@@ -20,13 +20,13 @@ def send_email(email_data):
 
     smtp_server = 'mail.intra.rakuten.co.jp'
     smtp_port = 587  # or 465 for SSL
-    username = 'sv-exch-noc-sendmail@rakuten.com'
-    password = 'HVkVk5uc!9TaASYf8RKMYa#x#h32rnF#'
-    from_addr = 'sv-exch-noc-sendmail@rakuten.com'
-    #to_recipients = ['sandeep.n@rakuten.com']
-    #cc_recipients = ['sandeep.n@rakuten.com']
-    to_recipients = ['ar-vishwa.j@rakuten.com']
-    cc_recipients = ['ar-u.manuja@rakuten.com']
+    username = 'xxxxxxxxxxxxxxxxxxxxx'
+    password = '######################'
+    from_addr = 'xxxxxxxxxxxxxxxxxxxxxx'
+    #to_recipients = ['vishwan@gmailcom']
+    #cc_recipients = ['sandeep.n@gmail.com']
+    to_recipients = ['xxxxxxxxxxxx']
+    cc_recipients = ['xxxxxxxxxxxxxx']
 
     for row in email_data:
         message_text = row[0]
@@ -100,11 +100,11 @@ def send_voice_notification(subject, body, success=True, send_email=True):
 
     smtp_server = 'mail.intra.rakuten.co.jp'
     smtp_port = 587
-    username = 'sv-exch-noc-sendmail@rakuten.com'
-    password = 'HVkVk5uc!9TaASYf8RKMYa#x#h32rnF#'
-    from_addr = 'sv-exch-noc-sendmail@rakuten.com'
-    to_recipients = ['ar-vishwa.j@rakuten.com']
-    cc_recipients = ['nandeesh.ps@rakuten.com']
+    username = 'xxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+    password = 'xxxxxxxxxxxxxxxxxxxxxxxx'
+    from_addr = 'xxxxxxxxxxxxxxxxx'
+    to_recipients = ['xxxxxxxxxxxxxxxxxx']
+    cc_recipients = ['xxxxxxxxxxxxxxxx']
 
     msg = MIMEMultipart('html')
     msg['From'] = from_addr
