@@ -1,35 +1,47 @@
 # 🎙️ AI Voice Incident Response Assistant
 
-<p align="center">
-  <b>An AI-powered cross-platform desktop application built with Electron and Python
-  for voice-enabled incident management and automated email notifications.</b>
-</p>
+<div >
+
+### AI-Powered Cross-Platform Voice Incident Response Desktop Application
+
+An intelligent **Electron + Python** desktop application that enables **voice-based incident management**, **automated email notifications**, and **cross-platform deployment** using Docker.
+
+<br>
+
+<img src="working.png.png" alt="AI Voice Incident Response Assistant Workflow" width="1000"/>
+
+<br>
+
+> **Project Workflow Architecture**
+
+
+</div>
 
 ---
 
 # 📑 Table of Contents
 
-- Overview
-- Project Objectives
-- Features
-- System Architecture
-- Application Workflow
-- Technology Stack
-- Project Structure
-- Installation
-- Configuration
-- Running the Application
-- Docker Deployment
-- Usage
-- Module Description
-- Database
-- Security
-- Error Handling
-- Future Enhancements
-- Troubleshooting
-- Contributing
-- License
-- Author
+- [📖 Overview](#-overview)
+- [🎯 Project Objectives](#-project-objectives)
+- [✨ Features](#-features)
+- [🏗️ System Architecture](#️-system-architecture)
+- [🔄 Application Workflow](#-application-workflow)
+- [💻 Technology Stack](#-technology-stack)
+- [📂 Project Structure](#-project-structure)
+- [⚙️ Installation](#️-installation)
+- [🔧 Configuration](#-configuration)
+- [▶️ Running the Application](#️-running-the-application)
+- [🐳 Docker Deployment](#-docker-deployment)
+- [🚀 Usage](#-usage)
+- [📄 Module Description](#-module-description)
+- [🗄️ Database](#️-database)
+- [🔒 Security](#-security)
+- [⚠️ Error Handling](#️-error-handling)
+- [🚀 Future Enhancements](#-future-enhancements)
+- [🛠️ Troubleshooting](#️-troubleshooting)
+- [🤝 Contributing](#-contributing)
+- [📜 License](#-license)
+- [👨‍💻 Author](#-author)
 
 ---
 
