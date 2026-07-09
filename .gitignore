@@ -1,0 +1,8 @@
+node_modules
+voice-orb/electron/node_modules
+npm-debug.log*
+.DS_Store
+__pycache__
+/dist
+/.vscode
+.env
